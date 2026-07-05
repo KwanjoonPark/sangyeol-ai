@@ -1,0 +1,134 @@
+{
+  "restaurants": [
+    {
+      "id": "bugokjeong",
+      "restaurantName": "부곡정",
+      "mainMenu": "백숙",
+      "description": "연탄향 가득한 고기와 담백한 보리밥 조합이 만족스러운 무등산 한식 맛집.",
+      "address": "광주 동구 증심사길30번길 31",
+      "phone": "062-234-5292",
+      "directions": null,
+      "amenities": ["단체 이용 가능", "주차", "포장", "예약", "남/녀 화장실 구분"],
+      "foodImages": [],
+      "location": {
+        "mountain": "무등산",
+        "trailArea": "증심사"
+      },
+      "partnerServiceTypes": ["LUNCH", "DINNER"],
+      "businessHours": {
+        "mon": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": "19:30", "note": null },
+        "tue": { "isOpen": false, "open": null, "close": null, "lastOrder": null, "note": "정기휴무 (매주 화요일). 단, 화요일이 공휴일이면 영업" },
+        "wed": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": "19:30", "note": null },
+        "thu": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": "19:30", "note": null },
+        "fri": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": "19:30", "note": null },
+        "sat": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": "19:30", "note": null },
+        "sun": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": "19:30", "note": null }
+      },
+      "hoursNote": null
+    },
+    {
+      "id": "daeho-sikdang",
+      "restaurantName": "대호식당",
+      "mainMenu": "닭볶음탕",
+      "description": "칼칼하고 진한 국물의 닭볶음탕으로 등산객들에게 꾸준히 인기 있는 식당.",
+      "address": "광주 동구 증심사길30번길 37",
+      "phone": "062-227-7833",
+      "directions": null,
+      "amenities": [],
+      "foodImages": [],
+      "location": {
+        "mountain": "무등산",
+        "trailArea": "증심사"
+      },
+      "partnerServiceTypes": ["LUNCH", "DINNER"],
+      "businessHours": {
+        "mon": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": null, "note": null },
+        "tue": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": null, "note": null },
+        "wed": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": null, "note": null },
+        "thu": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": null, "note": null },
+        "fri": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": null, "note": null },
+        "sat": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": null, "note": null },
+        "sun": { "isOpen": true, "open": "09:00", "close": "20:00", "lastOrder": null, "note": null }
+      },
+      "hoursNote": "마감시간 유동적"
+    },
+    {
+      "id": "mudeungsan-jumak",
+      "restaurantName": "무등산주막",
+      "mainMenu": "주모카세",
+      "description": "전통주와 다양한 안주를 함께 즐길 수 있는 감성 주막 스타일 맛집.",
+      "address": "광주 동구 증심사길30번길 27 1층",
+      "phone": "0507-1319-4530",
+      "directions": "구 대지식당 자리, 부곡정 옆 식당입니다.",
+      "amenities": [],
+      "foodImages": [],
+      "location": {
+        "mountain": "무등산",
+        "trailArea": "증심사"
+      },
+      "partnerServiceTypes": ["LUNCH", "DINNER"],
+      "businessHours": {
+        "mon": { "isOpen": false, "open": null, "close": null, "lastOrder": null, "note": "정기휴무 (매주 월요일)" },
+        "tue": { "isOpen": true, "open": "08:00", "close": "22:00", "lastOrder": "20:00", "note": null },
+        "wed": { "isOpen": true, "open": "08:00", "close": "22:00", "lastOrder": "20:00", "note": null },
+        "thu": { "isOpen": true, "open": "08:00", "close": "22:00", "lastOrder": "20:00", "note": null },
+        "fri": { "isOpen": true, "open": "08:00", "close": "22:00", "lastOrder": "20:00", "note": null },
+        "sat": { "isOpen": true, "open": "08:00", "close": "22:00", "lastOrder": "20:00", "note": null },
+        "sun": { "isOpen": true, "open": "08:00", "close": "22:00", "lastOrder": "20:00", "note": null }
+      },
+      "hoursNote": null
+    },
+    {
+      "id": "mudeungsan-beoseot",
+      "restaurantName": "무등산버섯",
+      "mainMenu": "버섯샤브전골",
+      "description": "신선한 버섯과 깊은 국물 맛이 어우러진 건강한 샤브전골 전문점.",
+      "address": "광주 동구 증심사길30번길 21",
+      "phone": "062-225-7779",
+      "directions": "증심사 아웃도어 전문 상점가에 위치합니다.",
+      "amenities": [],
+      "foodImages": [],
+      "location": {
+        "mountain": "무등산",
+        "trailArea": "증심사"
+      },
+      "partnerServiceTypes": ["LUNCH", "DINNER"],
+      "businessHours": {
+        "mon": { "isOpen": false, "open": null, "close": null, "lastOrder": null, "note": "정기휴무 (매주 월요일)" },
+        "tue": { "isOpen": true, "open": "11:00", "close": "20:00", "lastOrder": "19:00", "note": null },
+        "wed": { "isOpen": true, "open": "11:00", "close": "20:00", "lastOrder": "19:00", "note": null },
+        "thu": { "isOpen": true, "open": "11:00", "close": "20:00", "lastOrder": "19:00", "note": null },
+        "fri": { "isOpen": true, "open": "11:00", "close": "20:00", "lastOrder": "19:00", "note": null },
+        "sat": { "isOpen": true, "open": "11:00", "close": "20:00", "lastOrder": "19:00", "note": null },
+        "sun": { "isOpen": true, "open": "11:00", "close": "20:00", "lastOrder": "19:00", "note": "5/24 부처님 오신 날 영업 (11:00 - 20:00)" }
+      },
+      "hoursNote": "오후 7시 끝주문"
+    },
+    {
+      "id": "jeonbuk-sikdang",
+      "restaurantName": "전북식당",
+      "mainMenu": "보리밥",
+      "description": "등산 후 즐기는 푸짐한 보리밥 정식.",
+      "address": "광주 동구 증심사길 28-16",
+      "phone": "062-227-1449",
+      "directions": null,
+      "amenities": [],
+      "foodImages": [],
+      "location": {
+        "mountain": "무등산",
+        "trailArea": "증심사"
+      },
+      "partnerServiceTypes": ["LUNCH", "DINNER"],
+      "businessHours": {
+        "mon": { "isOpen": true, "open": "10:00", "close": "21:00", "lastOrder": null, "note": null },
+        "tue": { "isOpen": true, "open": "10:00", "close": "21:00", "lastOrder": null, "note": null },
+        "wed": { "isOpen": true, "open": "10:00", "close": "21:00", "lastOrder": null, "note": null },
+        "thu": { "isOpen": true, "open": "10:00", "close": "21:00", "lastOrder": null, "note": null },
+        "fri": { "isOpen": true, "open": "10:00", "close": "21:00", "lastOrder": null, "note": null },
+        "sat": { "isOpen": true, "open": "10:00", "close": "21:00", "lastOrder": null, "note": null },
+        "sun": { "isOpen": true, "open": "10:00", "close": "21:00", "lastOrder": null, "note": null }
+      },
+      "hoursNote": null
+    }
+  ]
+}
