@@ -25,6 +25,12 @@ class ErrorCode:
         "Bad Request",
         "지원하지 않는 시간대 또는 난이도 코드입니다.",
     )
+    UNAUTHORIZED = (
+        "UNAUTHORIZED",
+        401,
+        "Unauthorized",
+        "유효한 API 키가 필요합니다.",
+    )
     LOCATION_NOT_FOUND = (
         "LOCATION_NOT_FOUND",
         404,

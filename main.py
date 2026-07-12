@@ -6,12 +6,14 @@
     http://127.0.0.1:8000/docs
 """
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.security import APIKeyHeader
 
 import logging
 import os
+import secrets
 
 from dotenv import load_dotenv
 
@@ -53,6 +55,31 @@ _enhancer = GeminiEnhancer() if os.environ.get("GEMINI_API_KEY") else None
 
 
 # ---------------------------------------------------------------------------
+# API 키 인증 — 추천 엔드포인트 보호
+# ---------------------------------------------------------------------------
+# 클라이언트는 `X-API-Key: <키>` 헤더로 호출한다.
+# 기대 키는 환경변수 API_KEY 로 주입한다. API_KEY 가 없으면 인증 비활성
+# (로컬 개발 편의; 운영/Render 에서는 반드시 설정할 것).
+_API_KEY = os.environ.get("API_KEY")
+if not _API_KEY:
+    logging.getLogger("recommendation").warning(
+        "API_KEY 미설정 — 추천 엔드포인트 인증이 비활성화됩니다. "
+        "운영 환경에서는 API_KEY 환경변수를 반드시 설정하세요."
+    )
+
+# auto_error=False: 헤더 누락도 우리 스펙 에러(UNAUTHORIZED)로 직접 변환하기 위함.
+_api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+async def require_api_key(api_key: str | None = Depends(_api_key_header)) -> None:
+    """X-API-Key 헤더를 검증한다. 실패 시 RecommandError(UNAUTHORIZED)."""
+    if not _API_KEY:  # 인증 비활성 상태 → 통과
+        return
+    if not api_key or not secrets.compare_digest(api_key, _API_KEY):
+        raise RecommandError(ErrorCode.UNAUTHORIZED)
+
+
+# ---------------------------------------------------------------------------
 # 예외 핸들러 — 모든 실패를 RecommandError.md 스펙 포맷으로 변환
 # ---------------------------------------------------------------------------
 @app.exception_handler(RequestValidationError)
@@ -91,10 +118,12 @@ async def handle_unexpected_error(request: Request, exc: Exception) -> JSONRespo
     response_model=RecommandResponseSchema,
     responses={
         400: {"model": RecommandErrorSchema, "description": "잘못된 요청 / Enum 오류"},
+        401: {"model": RecommandErrorSchema, "description": "API 키 누락/불일치"},
         404: {"model": RecommandErrorSchema, "description": "위치 없음 / 조건 0건"},
         500: {"model": RecommandErrorSchema, "description": "서버 내부 오류"},
     },
     summary="하산 조건 기반 음식점 추천",
+    dependencies=[Depends(require_api_key)],
 )
 async def recommend_endpoint(payload: RecommandRequestSchema):
     """RecommandRequest 를 받아 RecommandResponse 를 반환한다."""
